@@ -54,6 +54,37 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Deployment to GitHub Pages
+
+This project is configured to automatically deploy to GitHub Pages using GitHub Actions.
+
+### First-Time Setup:
+
+1. **Push the workflow file**: Make sure `.github/workflows/deploy.yml` is committed and pushed to your repository.
+
+2. **Enable GitHub Pages**:
+   - Go to your repository on GitHub
+   - Click on **Settings** → **Pages**
+   - Under **Source**, select **GitHub Actions** (not "Deploy from a branch")
+   - The workflow will automatically deploy when you push to the `main` branch
+
+3. **Routing Configuration**:
+   - The app is configured to use **hash-based routing** (`/#/dashboard` instead of `/dashboard`)
+   - This ensures compatibility with GitHub Pages static hosting
+   - URLs will look like: `https://yourusername.github.io/repository-name/#/dashboard`
+   - If you want clean URLs (without `#`), you would need a custom 404.html redirect (more complex setup)
+
+### Automatic Deployment:
+
+- Every push to the `main` branch will automatically build and deploy your app
+- Check the **Actions** tab in your GitHub repository to see deployment status
+- Your site will be available at: `https://yourusername.github.io/repository-name/`
+
+### Manual Deployment:
+
+You can also manually trigger deployment by:
+- Going to **Actions** tab → Select the workflow → Click **Run workflow**
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
