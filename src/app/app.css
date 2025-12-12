@@ -1,0 +1,121 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: inherit;
+  transition: background-color 0.3s ease;
+}
+
+:host :global(.dark-theme) {
+  background: #1a1a1a !important;
+}
+
+:host :global(.light-theme) {
+  background: #f5f5f5;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.navbar {
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+:host :global(.dark-theme) .navbar {
+  background: #2d2d2d;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-color, #667eea);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+:host :global(.dark-theme) .logo {
+  color: var(--primary-light, #8b9aff);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+:host :global(.dark-theme) .nav-links a {
+  color: #e5e5e5;
+}
+
+.nav-links a:hover {
+  background: #f3f4f6;
+  color: var(--primary-color, #667eea);
+}
+
+:host :global(.dark-theme) .nav-links a:hover {
+  background: #3d3d3d;
+  color: var(--primary-light, #8b9aff);
+}
+
+.nav-links a.active {
+  background: var(--primary-color, #667eea);
+  color: white;
+}
+
+:host :global(.dark-theme) .nav-links a.active {
+  background: var(--primary-light, #8b9aff);
+  color: #1a1a1a;
+}
+
+.main-content {
+  flex: 1;
+  padding: 0;
+  transition: background-color 0.3s ease;
+}
+
+:host :global(.dark-theme) .main-content {
+  background: #1a1a1a;
+}
+
+@media (max-width: 768px) {
+  .nav-content {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-around;
+  }
+}

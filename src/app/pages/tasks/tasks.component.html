@@ -1,0 +1,75 @@
+<div class="tasks-page">
+  <div class="header">
+    <h1>📋 Tasks</h1>
+    <a routerLink="/tasks/add" class="add-btn">➕ Add Task</a>
+  </div>
+
+  <div class="filters">
+    <div class="search-box">
+      <input 
+        type="text" 
+        placeholder="🔍 Search tasks..." 
+        [value]="searchTerm()"
+        (input)="onSearchChange($any($event.target).value)"
+      />
+    </div>
+    <div class="filter-buttons">
+      <button 
+        [class.active]="filter() === 'all'"
+        (click)="onFilterChange('all')"
+      >
+        📋 All ({{ tasks().length }})
+      </button>
+      <button 
+        [class.active]="filter() === 'pending'"
+        (click)="onFilterChange('pending')"
+      >
+        ⏳ Pending ({{ pendingCount() }})
+      </button>
+      <button 
+        [class.active]="filter() === 'completed'"
+        (click)="onFilterChange('completed')"
+      >
+        ✅ Completed ({{ completedCount() }})
+      </button>
+    </div>
+  </div>
+
+  @if (filteredTasks().length === 0) {
+    <div class="empty-state">
+      <p>😔 No tasks found.</p>
+      <a routerLink="/tasks/add" class="add-btn">➕ Add your first task</a>
+    </div>
+  } @else {
+    <div class="tasks-grid">
+      @for (task of filteredTasks(); track task.id) {
+        <div class="task-card" [class.completed]="task.completed">
+          <div class="task-header">
+            <input 
+              type="checkbox" 
+              [checked]="task.completed"
+              (change)="toggleComplete(task)"
+            />
+            <h3>{{ task.completed ? '✅' : '📌' }} {{ task.title }}</h3>
+          </div>
+          @if (task.description) {
+            <p class="description">📄 {{ task.description }}</p>
+          }
+          <div class="task-meta">
+            <span class="priority priority-{{ task.priority }}">
+              @if (task.priority === 'high') { 🔥 }
+              @else if (task.priority === 'medium') { ⚡ }
+              @else { 📌 }
+              {{ task.priority }}
+            </span>
+            <span class="category">🏷️ {{ task.category }}</span>
+          </div>
+          <div class="task-actions">
+            <a [routerLink]="['/tasks', task.id]" class="view-link">👁️ View Details</a>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+

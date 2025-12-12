@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "title": "Complete project documentation",
+    "completed": true,
+    "userId": 1,
+    "description": "",
+    "priority": "medium",
+    "dueDate": "",
+    "category": "Work"
+  },
+  {
+    "id": 2,
+    "title": "Review code changes",
+    "completed": false,
+    "userId": 1,
+    "description": "",
+    "priority": "high",
+    "dueDate": "",
+    "category": "Work"
+  },
+  {
+    "id": 3,
+    "title": "Update task manager app",
+    "completed": false,
+    "userId": 1,
+    "description": "",
+    "priority": "medium",
+    "dueDate": "",
+    "category": "Development"
+  },
+  {
+    "id": 4,
+    "title": "Test API integration",
+    "completed": true,
+    "userId": 1,
+    "description": "",
+    "priority": "high",
+    "dueDate": "",
+    "category": "Testing"
+  },
+  {
+    "id": 5,
+    "title": "Deploy to production",
+    "completed": true,
+    "userId": 1,
+    "description": "",
+    "priority": "low",
+    "dueDate": "",
+    "category": "DevOps"
+  }
+]

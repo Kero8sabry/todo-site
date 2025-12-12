@@ -1,0 +1,18 @@
+<div class="app-container">
+  <nav class="navbar">
+    <div class="nav-content">
+      <a routerLink="/dashboard" class="logo">📋 {{ title }}</a>
+      <div class="nav-links">
+        <a routerLink="/dashboard" routerLinkActive="active">📊 Dashboard</a>
+        <a routerLink="/tasks" routerLinkActive="active">📋 Tasks</a>
+        <a routerLink="/add" routerLinkActive="active">➕ Add Task</a>
+        <a routerLink="/reports" routerLinkActive="active">📈 Reports</a>
+        <a routerLink="/settings" routerLinkActive="active">⚙️ Settings</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <router-outlet />
+  </main>
+</div>

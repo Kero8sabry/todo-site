@@ -1,0 +1,69 @@
+<div class="task-detail-page">
+  @if (loading) {
+    <div class="loading">⏳ Loading...</div>
+  } @else if (!task) {
+    <div class="not-found">
+      <h2>😔 Task not found</h2>
+      <a routerLink="/tasks" class="back-link">← Back to Tasks</a>
+    </div>
+  } @else {
+    <div class="task-detail">
+      <div class="header">
+        <a routerLink="/tasks" class="back-link">← Back to Tasks</a>
+        <div class="actions">
+          <button class="btn-toggle" (click)="toggleComplete()">
+            {{ task.completed ? '⏳ Mark as Pending' : '✅ Mark as Complete' }}
+          </button>
+          <button class="btn-delete" (click)="deleteTask()">🗑️ Delete</button>
+        </div>
+      </div>
+
+      <div class="task-content" [class.completed]="task.completed">
+        <div class="task-header">
+          <input 
+            type="checkbox" 
+            [checked]="task.completed"
+            (change)="toggleComplete()"
+          />
+          <h1>{{ task.completed ? '✅' : '📌' }} {{ task.title }}</h1>
+        </div>
+
+        @if (task.description) {
+          <div class="description">
+            <h3>📄 Description</h3>
+            <p>{{ task.description }}</p>
+          </div>
+        }
+
+        <div class="task-info">
+          <div class="info-item">
+            <span class="label">⚡ Priority:</span>
+            <span class="priority priority-{{ task.priority }}">
+              @if (task.priority === 'high') { 🔥 }
+              @else if (task.priority === 'medium') { ⚡ }
+              @else { 📌 }
+              {{ task.priority }}
+            </span>
+          </div>
+          <div class="info-item">
+            <span class="label">🏷️ Category:</span>
+            <span class="category">{{ task.category || 'Uncategorized' }}</span>
+          </div>
+          @if (task.dueDate) {
+            <div class="info-item">
+              <span class="label">📅 Due Date:</span>
+              <span>{{ task.dueDate }}</span>
+            </div>
+          }
+          <div class="info-item">
+            <span class="label">📊 Status:</span>
+            <span [class.completed]="task.completed">
+              {{ task.completed ? '✅ Completed' : '⏳ Pending' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+

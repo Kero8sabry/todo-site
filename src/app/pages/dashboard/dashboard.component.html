@@ -1,0 +1,51 @@
+<div class="dashboard">
+  <h1>📊 Dashboard</h1>
+  
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h2>{{ tasks().length }}</h2>
+      <p>📋 Total Tasks</p>
+    </div>
+    <div class="stat-card">
+      <h2>{{ completedCount() }}</h2>
+      <p>✅ Completed</p>
+    </div>
+    <div class="stat-card">
+      <h2>{{ pendingCount() }}</h2>
+      <p>⏳ Pending</p>
+    </div>
+    <div class="stat-card">
+      <h2>{{ highPriorityCount() }}</h2>
+      <p>🔥 High Priority</p>
+    </div>
+  </div>
+
+  <div class="recent-tasks">
+    <h2>📝 Recent Tasks</h2>
+    @if (tasks().length === 0) {
+      <p>😔 No tasks found. <a routerLink="/tasks/add">➕ Add your first task</a></p>
+    } @else {
+      <div class="task-list">
+        @for (task of tasks().slice(0, 5); track task.id) {
+          <div class="task-item" [class.completed]="task.completed">
+            <div class="task-info">
+              <h3>{{ task.completed ? '✅' : '📌' }} {{ task.title }}</h3>
+              <p class="task-meta">
+                <span class="priority priority-{{ task.priority }}">
+                  @if (task.priority === 'high') { 🔥 }
+                  @else if (task.priority === 'medium') { ⚡ }
+                  @else { 📌 }
+                  {{ task.priority }}
+                </span>
+                <span class="category">🏷️ {{ task.category }}</span>
+              </p>
+            </div>
+            <a [routerLink]="['/tasks', task.id]" class="view-btn">👁️ View</a>
+          </div>
+        }
+      </div>
+      <a routerLink="/tasks" class="view-all">👉 View All Tasks →</a>
+    }
+  </div>
+</div>
+

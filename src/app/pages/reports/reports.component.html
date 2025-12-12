@@ -1,0 +1,133 @@
+<div class="reports-page">
+  <h1>📈 Reports & Analytics</h1>
+  
+  <div class="stats-overview">
+    <div class="stat-box">
+      <div class="stat-icon">📊</div>
+      <div class="stat-content">
+        <h3>{{ totalTasks() }}</h3>
+        <p>Total Tasks</p>
+      </div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-icon">✅</div>
+      <div class="stat-content">
+        <h3>{{ completedTasks() }}</h3>
+        <p>Completed</p>
+      </div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-content">
+        <h3>{{ pendingTasks() }}</h3>
+        <p>Pending</p>
+      </div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-icon">📈</div>
+      <div class="stat-content">
+        <h3>{{ completionRate() }}%</h3>
+        <p>Completion Rate</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h2>⚡ Priority Distribution</h2>
+      <div class="priority-chart">
+        <div class="priority-item">
+          <div class="priority-label">
+            <span class="priority-badge high">🔥 High</span>
+            <span class="priority-count">{{ highPriority() }}</span>
+          </div>
+          <div class="progress-bar">
+            <div 
+              class="progress-fill high" 
+              [style.width.%]="totalTasks() > 0 ? (highPriority() / totalTasks() * 100) : 0"
+            ></div>
+          </div>
+        </div>
+        <div class="priority-item">
+          <div class="priority-label">
+            <span class="priority-badge medium">⚡ Medium</span>
+            <span class="priority-count">{{ mediumPriority() }}</span>
+          </div>
+          <div class="progress-bar">
+            <div 
+              class="progress-fill medium" 
+              [style.width.%]="totalTasks() > 0 ? (mediumPriority() / totalTasks() * 100) : 0"
+            ></div>
+          </div>
+        </div>
+        <div class="priority-item">
+          <div class="priority-label">
+            <span class="priority-badge low">📌 Low</span>
+            <span class="priority-count">{{ lowPriority() }}</span>
+          </div>
+          <div class="progress-bar">
+            <div 
+              class="progress-fill low" 
+              [style.width.%]="totalTasks() > 0 ? (lowPriority() / totalTasks() * 100) : 0"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h2>📊 Completion Status</h2>
+      <div class="completion-chart">
+        <div class="completion-circle">
+          <div class="circle-progress" [style.--progress]="completionRate()">
+            <span class="percentage">{{ completionRate() }}%</span>
+          </div>
+        </div>
+        <div class="completion-stats">
+          <div class="completion-item">
+            <span class="completion-dot completed"></span>
+            <span>Completed: {{ completedTasks() }}</span>
+          </div>
+          <div class="completion-item">
+            <span class="completion-dot pending"></span>
+            <span>Pending: {{ pendingTasks() }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-breakdown">
+    <h2>🏷️ Category Breakdown</h2>
+    @if (categoryStats().length === 0) {
+      <p class="empty-message">No categories found. Add tasks with categories to see statistics.</p>
+    } @else {
+      <div class="category-list">
+        @for (category of categoryStats(); track category.name) {
+          <div class="category-item">
+            <div class="category-header">
+              <h3>{{ category.name }}</h3>
+              <span class="category-total">{{ category.total }} tasks</span>
+            </div>
+            <div class="category-progress">
+              <div class="progress-bar">
+                <div 
+                  class="progress-fill category" 
+                  [style.width.%]="category.completionRate"
+                ></div>
+              </div>
+              <div class="category-stats">
+                <span>✅ {{ category.completed }} completed</span>
+                <span>⏳ {{ category.pending }} pending</span>
+                <span class="completion-rate">{{ category.completionRate }}% done</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+
+

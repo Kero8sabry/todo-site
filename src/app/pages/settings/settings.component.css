@@ -1,0 +1,221 @@
+.settings-page {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: inherit;
+}
+
+.settings-page h1 {
+  margin-bottom: 2rem;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+:host-context(.dark-theme) .settings-page h1 {
+  color: #e5e5e5;
+}
+
+.settings-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+:host-context(.dark-theme) .settings-container {
+  background: #2d2d2d;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.setting-section {
+  margin-bottom: 2rem;
+}
+
+.setting-section h2 {
+  margin: 0 0 1.5rem 0;
+  color: #333;
+  font-size: 1.25rem;
+  transition: color 0.3s ease;
+}
+
+:host-context(.dark-theme) .setting-section h2 {
+  color: #e5e5e5;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+:host-context(.dark-theme) .setting-item {
+  background: #3d3d3d;
+}
+
+.setting-info {
+  flex: 1;
+}
+
+.setting-info h3 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+:host-context(.dark-theme) .setting-info h3 {
+  color: #e5e5e5;
+}
+
+.setting-info p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+:host-context(.dark-theme) .setting-info p {
+  color: #b0b0b0;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.toggle-switch input:checked + .slider {
+  background-color: var(--primary-color, #667eea);
+}
+
+:host-context(.dark-theme) .toggle-switch input:checked + .slider {
+  background-color: var(--primary-light, #8b9aff);
+}
+
+.toggle-switch input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+.toggle-switch input:focus + .slider {
+  box-shadow: 0 0 1px var(--primary-color, #667eea);
+}
+
+/* Color Theme Buttons */
+.color-themes {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.color-theme-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 2px solid #e0e0e0;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 80px;
+}
+
+:host-context(.dark-theme) .color-theme-btn {
+  background: #3d3d3d;
+  border-color: #4d4d4d;
+}
+
+.color-theme-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+:host-context(.dark-theme) .color-theme-btn:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.color-theme-btn.active {
+  border-color: var(--primary-color, #667eea);
+  background: var(--primary-color, #667eea);
+  color: white;
+}
+
+.color-theme-btn .emoji {
+  font-size: 1.5rem;
+}
+
+.color-theme-btn .theme-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.color-theme-btn.active .theme-name {
+  color: white;
+}
+
+/* Theme-specific colors for buttons */
+.color-theme-btn[data-theme="blue"].active {
+  border-color: #667eea;
+  background: #667eea;
+}
+
+.color-theme-btn[data-theme="green"].active {
+  border-color: #10b981;
+  background: #10b981;
+}
+
+.color-theme-btn[data-theme="purple"].active {
+  border-color: #8b5cf6;
+  background: #8b5cf6;
+}
+
+.color-theme-btn[data-theme="orange"].active {
+  border-color: #f59e0b;
+  background: #f59e0b;
+}
+
+.color-theme-btn[data-theme="pink"].active {
+  border-color: #ec4899;
+  background: #ec4899;
+}
+
